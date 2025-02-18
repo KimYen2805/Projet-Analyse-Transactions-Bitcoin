@@ -1,5 +1,51 @@
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import input_file_name, regexp_extract, to_timestamp
+import os
+import shutil
+
+
+def create_spark_session(app_name: str, executor_memory: int = 16, driver_memory: int = 16):
+    """
+    Crée une session Spark avec les paramètres spécifiés.
+
+    :param app_name: Nom de l'application Spark.
+    :param executor_memory: Quantité de mémoire allouée aux exécuteurs (en Go).
+    :param driver_memory: Quantité de mémoire allouée au driver (en Go).
+    :return: Une instance de SparkSession.
+    """
+    spark = SparkSession.builder.appName(app_name) \
+        .config("spark.executor.memory", f"{executor_memory}g") \
+        .config("spark.driver.memory", f"{driver_memory}g") \
+        .getOrCreate()
+
+    print("✅ Connecté à Spark !")
+
+    return spark
+
+
+def save_to_parquet(df, filename: str):
+    """
+    Sauvegarde un DataFrame Spark en un unique fichier Parquet.
+
+    :param df: DataFrame Spark à sauvegarder.
+    :param filename: Nom du fichier de sortie (sans l'extension).
+    """
+    tmp_dir = f"{filename}_tmp"
+
+    # 📝 Écriture du DataFrame en un seul fichier parquet
+    df.coalesce(1).write.mode("overwrite").option("compression", "snappy").parquet(tmp_dir)
+
+    # 📂 Récupérer le fichier généré
+    parquet_files = [f for f in os.listdir(tmp_dir) if f.endswith(".parquet")]
+
+    if parquet_files:
+        # 📌 Renommer proprement le fichier
+        os.rename(f"{tmp_dir}/{parquet_files[0]}", f"{filename}.snappy.parquet")
+
+    # 🗑️ Supprimer le dossier temporaire
+    shutil.rmtree(tmp_dir)
+
+    print(f"✅ Fichier sauvegardé : {filename}.snappy.parquet")
 
 
 def load_snapshot(spark: SparkSession, source_path: str):

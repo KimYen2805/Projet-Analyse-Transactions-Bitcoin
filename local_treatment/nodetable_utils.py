@@ -1,6 +1,8 @@
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col
+from dotenv import load_dotenv
 from spark_utils import *
+
 
 def load_walletexplorer_data(spark: SparkSession, source_path: str):
     """
@@ -14,7 +16,10 @@ def load_walletexplorer_data(spark: SparkSession, source_path: str):
     df = df.withColumn("ID", col("ID").cast("string"))
     return df.filter(col("NAME") != col("ID")).select("ID", "NAME").dropDuplicates()
 
-spark = create_spark_session("Bitcoin")
 
-df = load_walletexplorer_data(spark, "/home/romain/Bureau/NODE_TABLE")
+load_dotenv()
+spark = create_spark_session("Bitcoin")
+df = load_walletexplorer_data(spark, os.getenv("NODETABLE_PATH"))
+save_to_parquet(df, os.getenv("WALLETEXPLORER_PARQUET"))
 df.show()
+print("✅ Un .parquet contenant les noeuds indentifiés sur WalletExplorer a été créé.")

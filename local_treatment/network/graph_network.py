@@ -3,6 +3,9 @@ from pyvis.network import Network
 from spark_utils import create_spark_session
 from pyspark.sql.functions import col
 import pandas as pd
+from dotenv import load_dotenv
+import os
+load_dotenv()
 
 # Fonction pour attribuer une couleur à une transaction en fonction de sa valeur en USD
 def get_edge_color(value_usd):
@@ -66,7 +69,7 @@ def plot_transaction_graph(df, output_html="transaction_graph.html"):
     net.from_nx(graph)
     net.repulsion()
 
-    walletexplorer = spark.read.parquet("walletexplorer.snappy.parquet")
+    walletexplorer = spark.read.parquet(f"{os.getenv("WALLETEXPLORER_PARQUET")}.snappy.parquet")
     walletexplorer = walletexplorer.withColumn("ID", col("ID").cast("int"))
     walletexplorerDict = {row['ID']:row['NAME'] for row in walletexplorer.collect()}
 

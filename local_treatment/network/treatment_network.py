@@ -58,7 +58,6 @@ def generate_transaction_graph_df(transactions_df, degrees_df, limit):
 
     return filtered_transactions
 
-
 # 🛠️ Initialisation de Spark
 date_range = pd.date_range(start="2008-01-03", end="2022-01-25", freq="Y").strftime("%Y").tolist()
 spark = create_spark_session("Projet")

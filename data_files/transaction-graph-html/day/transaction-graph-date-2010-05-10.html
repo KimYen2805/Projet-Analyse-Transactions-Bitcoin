@@ -1,0 +1,151 @@
+<html>
+ <head>
+  <meta charset="utf-8"/>
+  <script src="lib/bindings/utils.js">
+  </script>
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" referrerpolicy="no-referrer" rel="stylesheet"/>
+  <script crossorigin="anonymous" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js">
+  </script>
+  <center>
+   <h1>
+   </h1>
+  </center>
+  <!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" rel="stylesheet"/>
+  <script crossorigin="anonymous" integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf" src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <center>
+   <h1>
+   </h1>
+  </center>
+  <style type="text/css">
+   #mynetwork {
+                 width: 100%;
+                 height: 99vh;
+                 background-color: #212529;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+  </style>
+ </head>
+ <body>
+  <div class="card" style="width: 100%">
+   <div class="card-body" id="mynetwork">
+   </div>
+  </div>
+  <script type="text/javascript">
+   // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 32542, "label": 32542, "shape": "dot", "size": 10, "title": "ID: 32542"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 25989, "label": 25989, "shape": "dot", "size": 10, "title": "ID: 25989"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 32522, "label": 32522, "shape": "dot", "size": 10, "title": "ID: 32522"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 21122, "label": 21122, "shape": "dot", "size": 10, "title": "ID: 21122"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 32281, "label": 32281, "shape": "dot", "size": 10, "title": "ID: 32281"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 27221, "label": 27221, "shape": "dot", "size": 10, "title": "ID: 27221"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 27577, "label": 27577, "shape": "dot", "size": 10, "title": "ID: 27577"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 27225, "label": 27225, "shape": "dot", "size": 10, "title": "ID: 27225"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 31843, "label": 31843, "shape": "dot", "size": 10, "title": "ID: 31843"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 31455, "label": 31455, "shape": "dot", "size": 10, "title": "ID: 31455"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 24532, "label": 24532, "shape": "dot", "size": 10, "title": "ID: 24532"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 32389, "label": 32389, "shape": "dot", "size": 10, "title": "ID: 32389"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 32794, "label": 32794, "shape": "dot", "size": 10, "title": "ID: 32794"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 32119, "label": 32119, "shape": "dot", "size": 10, "title": "ID: 32119"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 31829, "label": 31829, "shape": "dot", "size": 10, "title": "ID: 31829"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 32468, "label": 32468, "shape": "dot", "size": 10, "title": "ID: 32468"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 23895, "label": 23895, "shape": "dot", "size": 10, "title": "ID: 23895"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 32141, "label": 32141, "shape": "dot", "size": 10, "title": "ID: 32141"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 31472, "label": 31472, "shape": "dot", "size": 10, "title": "ID: 31472"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 32319, "label": 32319, "shape": "dot", "size": 10, "title": "ID: 32319"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 31371, "label": 31371, "shape": "dot", "size": 10, "title": "ID: 31371"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 27590, "label": 27590, "shape": "dot", "size": 10, "title": "ID: 27590"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "rgb(100, 100, 255)", "from": 32542, "title": "USD: 0.00", "to": 25989, "value_usd": 0.0, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 32522, "title": "USD: 0.00", "to": 21122, "value_usd": 0.0, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 32281, "title": "USD: 0.00", "to": 21122, "value_usd": 0.0, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 27221, "title": "USD: 0.00", "to": 27577, "value_usd": 0.0, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 27225, "title": "USD: 0.00", "to": 27577, "value_usd": 0.0, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 27225, "title": "USD: 0.00", "to": 27225, "value_usd": 0.0, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 27225, "title": "USD: 0.00", "to": 31843, "value_usd": 0.0, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 31455, "title": "USD: 0.00", "to": 24532, "value_usd": 0.0, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 32389, "title": "USD: 0.00", "to": 32794, "value_usd": 0.0, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 32119, "title": "USD: 0.00", "to": 21122, "value_usd": 0.0, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 31829, "title": "USD: 0.00", "to": 32468, "value_usd": 0.0, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 23895, "title": "USD: 0.00", "to": 32141, "value_usd": 0.0, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 23895, "title": "USD: 0.00", "to": 23895, "value_usd": 0.0, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 31472, "title": "USD: 0.00", "to": 24532, "value_usd": 0.0, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 32319, "title": "USD: 0.00", "to": 23895, "value_usd": 0.0, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 31371, "title": "USD: 0.00", "to": 21122, "value_usd": 0.0, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 27590, "title": "USD: 0.00", "to": 31843, "value_usd": 0.0, "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "repulsion": {
+            "centralGravity": 0.2,
+            "damping": 0.09,
+            "nodeDistance": 100,
+            "springConstant": 0.05,
+            "springLength": 200
+        },
+        "solver": "repulsion",
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+  </script>
+  <style>
+   body {
+        background-color: #212529;
+    }
+    .card, #mynetwork {
+        border: none;
+    }
+    canvas {
+        border: 1px solid #aaa; /* Remplace #color par une vraie couleur */
+        border-radius: 15px;
+    }
+</style>
+  </style>
+ </body>
+</html>

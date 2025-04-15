@@ -1,0 +1,151 @@
+<html>
+ <head>
+  <meta charset="utf-8"/>
+  <script src="lib/bindings/utils.js">
+  </script>
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" referrerpolicy="no-referrer" rel="stylesheet"/>
+  <script crossorigin="anonymous" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js">
+  </script>
+  <center>
+   <h1>
+   </h1>
+  </center>
+  <!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" rel="stylesheet"/>
+  <script crossorigin="anonymous" integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf" src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <center>
+   <h1>
+   </h1>
+  </center>
+  <style type="text/css">
+   #mynetwork {
+                 width: 100%;
+                 height: 99vh;
+                 background-color: #212529;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+  </style>
+ </head>
+ <body>
+  <div class="card" style="width: 100%">
+   <div class="card-body" id="mynetwork">
+   </div>
+  </div>
+  <script type="text/javascript">
+   // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"borderColor": "#DFFF00", "borderWidth": 2, "color": "red", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1694370, "label": 1694370, "shape": "dot", "size": 10, "title": "ID: 1694370\nNAME: SlushPool.com"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "red", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1171565, "label": 1171565, "shape": "dot", "size": 10, "title": "ID: 1171565\nNAME: BTC-e.com"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "red", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 282578, "label": 282578, "shape": "dot", "size": 10, "title": "ID: 282578\nNAME: VirWoX.com"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "red", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 310468, "label": 310468, "shape": "dot", "size": 10, "title": "ID: 310468\nNAME: Instawallet.org"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "red", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 65695, "label": 65695, "shape": "dot", "size": 10, "title": "ID: 65695\nNAME: ePay.info_CoinJoinMess"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1098847, "label": 1098847, "shape": "dot", "size": 10, "title": "ID: 1098847"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "red", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 496540, "label": 496540, "shape": "dot", "size": 10, "title": "ID: 496540\nNAME: Cavirtex.com"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1854335, "label": 1854335, "shape": "dot", "size": 10, "title": "ID: 1854335"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 591056, "label": 591056, "shape": "dot", "size": 10, "title": "ID: 591056"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "red", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1468207, "label": 1468207, "shape": "dot", "size": 10, "title": "ID: 1468207\nNAME: Bitcoinica.com"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1408311, "label": 1408311, "shape": "dot", "size": 10, "title": "ID: 1408311"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 366415, "label": 366415, "shape": "dot", "size": 10, "title": "ID: 366415"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 270658, "label": 270658, "shape": "dot", "size": 10, "title": "ID: 270658"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1846950, "label": 1846950, "shape": "dot", "size": 10, "title": "ID: 1846950"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "red", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1782669, "label": 1782669, "shape": "dot", "size": 10, "title": "ID: 1782669\nNAME: DeepBit.net"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1844505, "label": 1844505, "shape": "dot", "size": 10, "title": "ID: 1844505"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1838872, "label": 1838872, "shape": "dot", "size": 10, "title": "ID: 1838872"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1851846, "label": 1851846, "shape": "dot", "size": 10, "title": "ID: 1851846"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1853124, "label": 1853124, "shape": "dot", "size": 10, "title": "ID: 1853124"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1677224, "label": 1677224, "shape": "dot", "size": 10, "title": "ID: 1677224"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 884501, "label": 884501, "shape": "dot", "size": 10, "title": "ID: 884501"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1850908, "label": 1850908, "shape": "dot", "size": 10, "title": "ID: 1850908"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1853771, "label": 1853771, "shape": "dot", "size": 10, "title": "ID: 1853771"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1851385, "label": 1851385, "shape": "dot", "size": 10, "title": "ID: 1851385"}, {"borderColor": "#DFFF00", "borderWidth": 2, "color": "white", "font": {"color": "black"}, "highlight": {"background": "#FF6347", "border": "#008000"}, "id": 1815900, "label": 1815900, "shape": "dot", "size": 10, "title": "ID: 1815900"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1694370, "title": "USD: 8.70", "to": 1171565, "value_usd": 8.696280479999999, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1694370, "title": "USD: 6.53", "to": 282578, "value_usd": 6.52846272, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1694370, "title": "USD: 9.29", "to": 310468, "value_usd": 9.2917534, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 1694370, "title": "USD: 538.79", "to": 65695, "value_usd": 538.7879356450002, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 1694370, "title": "USD: 128.62", "to": 1098847, "value_usd": 128.62379968, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 1694370, "title": "USD: 55.52", "to": 496540, "value_usd": 55.52109088, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 1694370, "title": "USD: 455.89", "to": 1694370, "value_usd": 455.89026192, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 1694370, "title": "USD: 111.21", "to": 1854335, "value_usd": 111.20872768000001, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 1694370, "title": "USD: 18.81", "to": 591056, "value_usd": 18.81377796, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1694370, "title": "USD: 2.63", "to": 1468207, "value_usd": 2.62905976, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 1171565, "title": "USD: 21.81", "to": 1408311, "value_usd": 21.80835072, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 1171565, "title": "USD: 11.89", "to": 366415, "value_usd": 11.88876032, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 1171565, "title": "USD: 42.48", "to": 65695, "value_usd": 42.484508840000004, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 1171565, "title": "USD: 94.50", "to": 1171565, "value_usd": 94.4964777225, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 1171565, "title": "USD: 47.81", "to": 310468, "value_usd": 47.81002752, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 270658, "title": "USD: 7.97", "to": 65695, "value_usd": 7.96833792, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 270658, "title": "USD: 318.15", "to": 270658, "value_usd": 318.1460257625, "width": 1}, {"arrows": "to", "color": "rgb(255, 255, 0)", "from": 65695, "title": "USD: 5188.67", "to": 591056, "value_usd": 5188.667606960001, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 65695, "title": "USD: 9.56", "to": 282578, "value_usd": 9.56200576, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 65695, "title": "USD: 110.52", "to": 1408311, "value_usd": 110.51763712, "width": 1}, {"arrows": "to", "color": "rgb(255, 165, 0)", "from": 65695, "title": "USD: 25659.44", "to": 65695, "value_usd": 25659.443920585, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 65695, "title": "USD: 19.44", "to": 1846950, "value_usd": 19.4427448, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 65695, "title": "USD: 707.57", "to": 310468, "value_usd": 707.5725516800001, "width": 1}, {"arrows": "to", "color": "rgb(255, 215, 0)", "from": 65695, "title": "USD: 1593.67", "to": 366415, "value_usd": 1593.667584, "width": 1}, {"arrows": "to", "color": "rgb(255, 69, 0)", "from": 1782669, "title": "USD: 135600.70", "to": 1782669, "value_usd": 135600.7020333375, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 1782669, "title": "USD: 34.71", "to": 496540, "value_usd": 34.71008064, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1782669, "title": "USD: 6.69", "to": 591056, "value_usd": 6.6934039599999995, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1782669, "title": "USD: 2.80", "to": 310468, "value_usd": 2.804855025, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 1782669, "title": "USD: 32.97", "to": 1844505, "value_usd": 32.97298233, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 1782669, "title": "USD: 305.19", "to": 1098847, "value_usd": 305.18734911999996, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1782669, "title": "USD: 0.67", "to": 1468207, "value_usd": 0.6693404, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1782669, "title": "USD: 1.56", "to": 282578, "value_usd": 1.56179424, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1782669, "title": "USD: 3.76", "to": 1408311, "value_usd": 3.7610554400000002, "width": 1}, {"arrows": "to", "color": "rgb(255, 215, 0)", "from": 1782669, "title": "USD: 1204.26", "to": 65695, "value_usd": 1204.2591081325, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 1782669, "title": "USD: 53.55", "to": 1171565, "value_usd": 53.547232885, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1838872, "title": "USD: 7.94", "to": 1098847, "value_usd": 7.93787536, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 1838872, "title": "USD: 13.81", "to": 65695, "value_usd": 13.8083165475, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1838872, "title": "USD: 0.23", "to": 1171565, "value_usd": 0.22636754, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1098847, "title": "USD: 1.29", "to": 591056, "value_usd": 1.28568472, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 1098847, "title": "USD: 76.49", "to": 65695, "value_usd": 76.48720948, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 1098847, "title": "USD: 29.62", "to": 1098847, "value_usd": 29.621960647500003, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1851846, "title": "USD: 4.97", "to": 1853124, "value_usd": 4.96586848, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1851846, "title": "USD: 0.02", "to": 1468207, "value_usd": 0.0191240115625, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1851846, "title": "USD: 0.01", "to": 591056, "value_usd": 0.006374670625, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1851846, "title": "USD: 0.09", "to": 65695, "value_usd": 0.09243272250000001, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1851846, "title": "USD: 0.10", "to": 310468, "value_usd": 0.0956200578125, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1853124, "title": "USD: 0.03", "to": 1171565, "value_usd": 0.027092350312500003, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1853124, "title": "USD: 0.01", "to": 591056, "value_usd": 0.006374670625, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1853124, "title": "USD: 0.00", "to": 1468207, "value_usd": 0.0031873353125, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1853124, "title": "USD: 0.04", "to": 65695, "value_usd": 0.043029026874999994, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1853124, "title": "USD: 0.01", "to": 310468, "value_usd": 0.01274934125, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1853124, "title": "USD: 0.00", "to": 1408311, "value_usd": 0.0031873353125, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 1408311, "title": "USD: 216.73", "to": 65695, "value_usd": 216.73124352000002, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 1408311, "title": "USD: 73.31", "to": 591056, "value_usd": 73.30870912, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1408311, "title": "USD: 1.88", "to": 1408311, "value_usd": 1.8831179775, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 591056, "title": "USD: 39.14", "to": 1408311, "value_usd": 39.14047744, "width": 1}, {"arrows": "to", "color": "rgb(255, 165, 0)", "from": 591056, "title": "USD: 25961.05", "to": 65695, "value_usd": 25961.04834112, "width": 1}, {"arrows": "to", "color": "rgb(255, 215, 0)", "from": 591056, "title": "USD: 1082.37", "to": 591056, "value_usd": 1082.3686718674999, "width": 1}, {"arrows": "to", "color": "rgb(255, 215, 0)", "from": 591056, "title": "USD: 1563.81", "to": 310468, "value_usd": 1563.8125672800002, "width": 1}, {"arrows": "to", "color": "rgb(255, 215, 0)", "from": 591056, "title": "USD: 1303.82", "to": 1677224, "value_usd": 1303.8212118400002, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1468207, "title": "USD: 5.22", "to": 1468207, "value_usd": 5.2236055624999995, "width": 1}, {"arrows": "to", "color": "rgb(255, 215, 0)", "from": 310468, "title": "USD: 1233.90", "to": 310468, "value_usd": 1233.8983625475003, "width": 1}, {"arrows": "to", "color": "rgb(255, 215, 0)", "from": 310468, "title": "USD: 1564.43", "to": 1171565, "value_usd": 1564.42918912, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 310468, "title": "USD: 176.90", "to": 591056, "value_usd": 176.89710792, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 310468, "title": "USD: 394.40", "to": 65695, "value_usd": 394.40088319999995, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 310468, "title": "USD: 168.83", "to": 496540, "value_usd": 168.82667519999998, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1854335, "title": "USD: 0.50", "to": 310468, "value_usd": 0.5006906600000001, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1854335, "title": "USD: 0.43", "to": 65695, "value_usd": 0.43131493, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1854335, "title": "USD: 0.42", "to": 1171565, "value_usd": 0.42438028, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 884501, "title": "USD: 9.89", "to": 1171565, "value_usd": 9.88973952, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 884501, "title": "USD: 1.40", "to": 65695, "value_usd": 1.4022165000000002, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1850908, "title": "USD: 0.13", "to": 65695, "value_usd": 0.12600878, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1850908, "title": "USD: 3.24", "to": 1098847, "value_usd": 3.23573632, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 282578, "title": "USD: 95.37", "to": 591056, "value_usd": 95.36507008000001, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 282578, "title": "USD: 1.16", "to": 282578, "value_usd": 1.1577351225, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 496540, "title": "USD: 163.38", "to": 591056, "value_usd": 163.38279935999998, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 496540, "title": "USD: 4.02", "to": 496540, "value_usd": 4.0200909775, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 496540, "title": "USD: 490.18", "to": 1468207, "value_usd": 490.17933472000004, "width": 1}, {"arrows": "to", "color": "rgb(255, 215, 0)", "from": 496540, "title": "USD: 2068.36", "to": 65695, "value_usd": 2068.35741696, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 1677224, "title": "USD: 324.11", "to": 591056, "value_usd": 324.10884096, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1677224, "title": "USD: 0.11", "to": 1677224, "value_usd": 0.1093351525, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1846950, "title": "USD: 1.62", "to": 65695, "value_usd": 1.62054416, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1846950, "title": "USD: 1.21", "to": 1846950, "value_usd": 1.2111794675, "width": 1}, {"arrows": "to", "color": "rgb(255, 215, 0)", "from": 366415, "title": "USD: 1302.92", "to": 366415, "value_usd": 1302.92050914, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 366415, "title": "USD: 172.75", "to": 310468, "value_usd": 172.7535616, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 366415, "title": "USD: 178.26", "to": 591056, "value_usd": 178.26128896, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 1853771, "title": "USD: 26.60", "to": 65695, "value_usd": 26.595502760000002, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1853771, "title": "USD: 0.07", "to": 1468207, "value_usd": 0.07388986, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1844505, "title": "USD: 0.01", "to": 1844505, "value_usd": 0.007968338125, "width": 1}, {"arrows": "to", "color": "rgb(50, 205, 50)", "from": 1844505, "title": "USD: 544.85", "to": 65695, "value_usd": 544.84652032, "width": 1}, {"arrows": "to", "color": "rgb(34, 139, 34)", "from": 1851385, "title": "USD: 10.06", "to": 65695, "value_usd": 10.06188888, "width": 1}, {"arrows": "to", "color": "rgb(70, 130, 180)", "from": 1851385, "title": "USD: 6.99", "to": 1098847, "value_usd": 6.9936672, "width": 1}, {"arrows": "to", "color": "rgb(100, 100, 255)", "from": 1815900, "title": "USD: 0.07", "to": 65695, "value_usd": 0.067999915, "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "repulsion": {
+            "centralGravity": 0.2,
+            "damping": 0.09,
+            "nodeDistance": 100,
+            "springConstant": 0.05,
+            "springLength": 200
+        },
+        "solver": "repulsion",
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+  </script>
+  <style>
+   body {
+        background-color: #212529;
+    }
+    .card, #mynetwork {
+        border: none;
+    }
+    canvas {
+        border: 1px solid #aaa; /* Remplace #color par une vraie couleur */
+        border-radius: 15px;
+    }
+</style>
+  </style>
+ </body>
+</html>

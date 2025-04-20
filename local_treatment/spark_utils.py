@@ -75,9 +75,8 @@ def load_snapshot(spark: SparkSession, source_path: str):
 
     # Récupérer la période de la snapshot à partir du nom du chemin
     snapshot_period = source_path.split("/EDGES/", 1)[-1].rstrip("/")
-
     # 📥 Chargement de tous les fichiers .parquet du dossier dans un DataFrame Spark
-    df = spark.read.parquet(f"{source_path}*.parquet")
+    df = spark.read.parquet(f"{source_path}/*.parquet")
 
     if snapshot_period == "ALL":
         return df
@@ -108,5 +107,4 @@ def load_snapshot(spark: SparkSession, source_path: str):
 
     # 🗑️ Suppression des colonnes temporaires inutiles après extraction
     df = df.drop("source_file").drop("datetime")
-
     return df

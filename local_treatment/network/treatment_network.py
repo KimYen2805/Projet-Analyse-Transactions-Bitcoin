@@ -1,6 +1,11 @@
-from spark_utils import *
 from pyspark.sql.functions import col, count, coalesce
 import pandas as pd
+from dotenv import load_dotenv
+import sys
+import os
+# La ligne ci-dessous est nécessaire pour importer spark_utils qui est dans le dossier parent
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from spark_utils import *
 
 def generate_degrees_df(df):
     """
@@ -58,19 +63,41 @@ def generate_transaction_graph_df(transactions_df, degrees_df, limit):
 
     return filtered_transactions
 
+def main() :
+    inputValue, date_format, date_range, dataset_path = "", None, None, ""
+    load_dotenv()
 
-# 🛠️ Initialisation de Spark
-date_range = pd.date_range(start="2008-01-03", end="2022-01-25", freq="Y").strftime("%Y").tolist()
-spark = create_spark_session("Projet")
-for date in date_range:
-    try:
-        root_path, sub_path, limit = "/home/romain/Bureau", "/SNAPSHOT/EDGES/year/", 25
-        path = f"{root_path}{sub_path}orbitaal-snapshot-date-{date}-file-id-*.snappy.parquet"
-        df = spark.read.parquet(path)
-        df = df.filter((col("SRC_ID") != 0) & (col("DST_ID") != 0))
+    while inputValue not in ["year", "month", "day", "hour"]:
+        inputValue = input("Choisissez la tempolarité (hour, day, month, year) : ").strip().lower()
 
-        degrees = generate_degrees_df(df).limit(limit)
-        df_filtered = generate_transaction_graph_df(df, degrees, limit)
-        save_to_parquet(df_filtered, f"data_files/transaction-graph/year/transaction-graph-date-{date}")
-    except Exception as e:
-        print(f"❌ {e} ❌")
+    match inputValue:
+        case "year":
+            date_format, dataset_path = "%Y", os.getenv("SNAPSHOT_YEAR_PATH")
+            date_range = pd.date_range(start="2009", end="2022", freq="YE").strftime(date_format)
+        case "month":
+            date_format, dataset_path = "%Y-%m", os.getenv("SNAPSHOT_MONTH_PATH")
+            date_range = pd.date_range(start="2009-01", end="2021-02", freq="ME").strftime(date_format)
+            
+        case "day":
+            date_format, dataset_path = "%Y-%m-%d", os.getenv("SNAPSHOT_DAY_PATH")
+            date_range = pd.date_range(start="2009-01-03", end="2021-01-25", freq="D").strftime(date_format)
+            
+        case "hour":
+            date_format, dataset_path = "%Y-%m-%d-%H", os.getenv("SNAPSHOT_HOUR_PATH")
+            date_range = pd.date_range(start="2009-01-03", end="2009-01-26", freq="H").strftime(date_format)
+
+    spark, limit = create_spark_session("Projet"), 25
+    for date in date_range.tolist():
+        try:
+            path = f"{dataset_path}/orbitaal-snapshot-date-{date}-file-id-*.snappy.parquet"
+            df, path_out = spark.read.parquet(path), os.getenv("NETWORK_PARQUET_PATH")
+            df = df.filter((col("SRC_ID") != 0) & (col("DST_ID") != 0))
+            degrees = generate_degrees_df(df).limit(limit)
+            df_filtered = generate_transaction_graph_df(df, degrees, limit)
+            save_to_parquet(df_filtered, f"{path_out}/{inputValue}/transaction-graph-date-{date}")
+        except Exception as e:
+            print(f"❌ Erreur pour la date {date} : {e} ❌")
+
+
+if __name__ == "__main__":
+    main()

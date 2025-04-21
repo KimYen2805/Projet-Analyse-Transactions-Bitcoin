@@ -31,9 +31,9 @@ def generer_pie_clustering(transactions_par_heure: pd.DataFrame) -> str:
     # Regrouper les heures par paquets de 3 pour créer 8 groupes (3 heures par groupe)
     grouped = []
     for i in range(0, len(transactions_par_heure_sorted), 3):
-        group = transactions_par_heure_sorted.iloc[i:i+3]
-        label_group = ", ".join(group["hour"].astype(str)) + "h"
-        total_transactions = group["transaction_count"].sum()
+        group = transactions_par_heure_sorted.iloc[i:i+3]# Prendre 3 heures consécutives
+        label_group = ", ".join(group["hour"].astype(str)) + "h"#Créer une étiquette pour le groupe d'heures
+        total_transactions = group["transaction_count"].sum()#calculer le total des transactions pour le groupe
 
         # Créer un texte d'infobulle avec le détail des transactions par heure
         heures_detail = "<br>".join([

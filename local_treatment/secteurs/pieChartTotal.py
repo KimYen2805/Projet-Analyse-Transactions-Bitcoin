@@ -1,20 +1,21 @@
+import os
 import pandas as pd
 import plotly.graph_objects as go
 import plotly.express as px
 from pyspark.sql import SparkSession
-import os
+
 # Initialiser une session Spark
 spark = SparkSession.builder.appName("Visualisation Bitcoin").getOrCreate()
 
 # Chemin vers le fichier de données au format Parquet
-chemin_fichier = "/salade3fruits/data_files/aggregated_by_hour/aggregated_by_hour.snappy.parquet"
+chemin_fichier = "/home/kimyen/salade3fruits/bitcoin_web/data/aggregated_by_hour.snappy.parquet"
 df = spark.read.parquet(chemin_fichier)
 
 # Conversion du DataFrame Spark en DataFrame Pandas pour faciliter la manipulation
 transactions_par_heure = df.select("hour", "transaction_count").toPandas()
 
 # Créer un dossier de sortie pour enregistrer le graphique
-dossier_sortie = "/salade3fruits/data_files/graphique_secteur_total"
+dossier_sortie = "graphique_sortie"
 os.makedirs(dossier_sortie, exist_ok=True)
 
 # Fonction pour générer un diagramme camembert basé sur les transactions horaires
@@ -50,9 +51,15 @@ def generer_pie_clustering(transactions_par_heure: pd.DataFrame) -> str:
             "transaction_count": total_transactions,
             "hover": hovertext
         })
-
     # Créer un DataFrame Pandas à partir des groupes
     grouped_df = pd.DataFrame(grouped)
+    # Triez les groupes par nombre de transactions pour attribuer les couleurs
+    grouped_df = grouped_df.sort_values(by="transaction_count")
+    # Attribuez les couleurs en fonction du nombre de transactions
+    colors = px.colors.sequential.Plasma
+    color_indices = [int(i * (len(colors)-1) / (len(grouped_df)-1)) for i in range(len(grouped_df))]
+    color_scale = [colors[i] for i in color_indices]
+
 
     # Créer le graphique camembert avec Plotly
     fig = go.Figure(go.Pie(
@@ -63,7 +70,7 @@ def generer_pie_clustering(transactions_par_heure: pd.DataFrame) -> str:
         textinfo="label+percent",  # Affiche l'étiquette et le pourcentage
         textposition="inside",
         marker=dict(
-            colors=px.colors.sequential.Plasma,
+            colors=color_scale,
             line=dict(color='white', width=2)  
         ),
         direction="clockwise",  
@@ -73,7 +80,8 @@ def generer_pie_clustering(transactions_par_heure: pd.DataFrame) -> str:
     # Configuration de la mise en page du graphique
     fig.update_layout(
         title="Répartition des transactions par 8 groupes d'heures",
-        template="plotly_dark",
+        font=dict(color="white"),
+        paper_bgcolor="#212529",
         margin=dict(t=60, b=40),
         showlegend=False
     )
